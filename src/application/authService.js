@@ -1,22 +1,13 @@
-const bcrypt = require('bcrypt');
-const authRepository = require('..repositories/authRepository');
+const users = [
+    { id: 1, username: "admin", password: "admin123", role: "admin" },
+    { id: 2, username: "user1", password: "user123", role: "usuario" }
+];
 
-class authService {
-    static register(username, email, password, role, callback) {
-        const hashedPassword = bcrypt.hashSync(password, 10);
-        authRepository.createUser(username, email, hashedPassword, role, callback);
-    }
+// Servicio de autenticación
+function login  (username, password) {
+    const user = users.find(u => u.username === username && u.password === password);
+    return user || null;
+};
 
-    static login(email, password, callback) {
-        authRepository.findByEmail(email, (err, user) => {
-            if (err || !user) return callback({error: "usuario no encontrado"});
 
-            const valid = bcrypt.compareSync(password, user.password);
-            if (!valid) return callback({error: "contraseña incorrecta"});
-
-            callback(null, {id: user.id, username: user.username, email: user.email, role: user.role});
-        });
-    }
-}
-
-module.exports = authService;
+module.exports = {  login };

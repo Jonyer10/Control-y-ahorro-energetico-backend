@@ -1,8 +1,9 @@
 const express = require('express');
 const router = express.Router();
-const authController = require('../controllers/authcontroller');
 
-router.post('/register', authController.register);
-router.post('/login', authController.login);
+// Ejemplo de ruta GET de usuarios
+router.get('/', (req, res) => {
+  res.json({ message: "Lista de usuarios (ejemplo)" });
+});
 
 module.exports = router;
